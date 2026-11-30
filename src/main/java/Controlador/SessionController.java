@@ -8,6 +8,10 @@ public class SessionController {
     private Usuario usuarioActual;
     private Ruleta ruletaActual;
 
+    public Usuario getUsuarioActual() {
+        return usuarioActual;
+    }
+
     public boolean existeUsuario(String username) {
         for (Usuario u : usuarios)
             if (u.getUsuario().equalsIgnoreCase(username)) return true;
@@ -20,7 +24,7 @@ public class SessionController {
         if (existeUsuario(username))
             throw new IllegalArgumentException("El usuario ya existe");
         usuarios.add(new Usuario(username, clave, nombre));
-        ruletas.put(username.toLowerCase(), new Ruleta(1000));   // saldo inicial
+        ruletas.put(username.toLowerCase(), new Ruleta(1000));
     }
 
     public boolean iniciarSesion(String username, String clave) {
@@ -35,8 +39,6 @@ public class SessionController {
     }
 
     public String getNombreUsuario() { return usuarioActual == null ? "" : usuarioActual.getNombre(); }
-    public String getUsername() { return usuarioActual == null ? "" : usuarioActual.getUsuario(); }
-    public void cambiarNombre(String nuevo) { usuarioActual.setNombre(nuevo); }
     public Ruleta getRuleta() { return ruletaActual; }
     public void cerrarSesion() { usuarioActual = null; ruletaActual = null; }
 }

@@ -84,8 +84,4 @@ public class VentanaRuleta {
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setVisible(true);
     }
-
-    public void setResultado(String texto) {
-        lblResultado.setText(texto);
-    }
 }

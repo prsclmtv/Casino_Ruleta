@@ -2,11 +2,22 @@ package Modelo;
 
 import Vista.VentanaLogin;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class Usuario {
     private String username;
     private String password;
     private String nombre;
 
+    private final List<Resultado> historial = new ArrayList<>();
+
+    public void agregarResultado(Resultado r) { historial.add(r); }
+
+    public List<Resultado> getHistorial() {
+        return Collections.unmodifiableList(historial);
+    }
     public Usuario(String username, String password, String nombre) {
         this.username = username;
         this.password = password;
@@ -21,13 +32,6 @@ public class Usuario {
     }
     public String getUsuario() { return username;}
 
-    public Usuario() { this("invitado", "", "Invitado"); }
 
-    public void setNombre(String nombre) {
-        if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("El nombre no puede estar vacío");
-        }
-        this.nombre = nombre.trim();
-    }
 }
 

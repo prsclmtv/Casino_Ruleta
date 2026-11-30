@@ -12,14 +12,8 @@ public class Ruleta {
     private int saldo;
 
     public Ruleta(int saldoInicial) { this.saldo = saldoInicial; }
-    public Ruleta() { this(0); }
 
     public int getSaldo() { return saldo; }
-
-    public void depositar(int monto) {
-        if (monto <= 0) throw new IllegalArgumentException("El monto debe ser mayor a 0");
-        saldo += monto;
-    }
 
     public Resultado apostar(TipoApuesta tipo, int monto) {
         if (monto <= 0) throw new IllegalArgumentException("El monto debe ser mayor a 0");
@@ -53,5 +47,5 @@ public class Ruleta {
         return n == 0 ? "Verde" : (esRojo(n) ? "Rojo" : "Negro");
     }
 
-    public List<Resultado> getHistorial() { return new ArrayList<>(historial); }
+    public List<Resultado> getResultado() { return new ArrayList<>(historial); }
 }

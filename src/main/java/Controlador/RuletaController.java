@@ -12,12 +12,12 @@ public class RuletaController {
 
     public String apostar(TipoApuesta tipo, int monto) {
         Resultado r = session.getRuleta().apostar(tipo, monto);
+        session.getUsuarioActual().agregarResultado(r);
         return resultados.formatear(r);
     }
 
-    public void depositar(int monto) { session.getRuleta().depositar(monto); }
 
     public String getEstadisticas() {
-        return resultados.estadisticas(session.getRuleta().getHistorial());
+        return resultados.estadisticas(session.getUsuarioActual().getHistorial());
     }
 }
