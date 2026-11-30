@@ -19,3 +19,4 @@ public class Resultado {
     public boolean isAcierto() { return acierto; }
     public int getSaldoFinal() { return saldoFinal; }
 }
+
