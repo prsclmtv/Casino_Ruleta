@@ -3,38 +3,24 @@ package Controlador;
 import Modelo.*;
 
 public class EstadisticasController {
+	private final SessionController session;
+	private final Estadisticas estadisticas = new Estadisticas();
 
-	private SessionController session;
-	private Estadisticas estadisticas;
+	public EstadisticasController(SessionController session) {
+		this.session = session;
+	}
 
 	public void actualizar() {
-		// TODO - implement EstadisticasController.actualizar
-		throw new UnsupportedOperationException();
+		estadisticas.calcular(session.getUsuarioActual().getHistorial());
 	}
 
-	public int getTotalJugadas() {
-		// TODO - implement EstadisticasController.getTotalJugadas
-		throw new UnsupportedOperationException();
-	}
-
-	public int getVictorias() {
-		// TODO - implement EstadisticasController.getVictorias
-		throw new UnsupportedOperationException();
-	}
-
-	public double getPorcentajeVictorias() {
-		// TODO - implement EstadisticasController.getPorcentajeVictorias
-		throw new UnsupportedOperationException();
-	}
-
-	public int getRachaMaxima() {
-		// TODO - implement EstadisticasController.getRachaMaxima
-		throw new UnsupportedOperationException();
-	}
+	public int getTotalJugadas()          { return estadisticas.getTotalJugadas(); }
+	public int getVictorias()             { return estadisticas.getVictorias(); }
+	public double getPorcentajeVictorias(){ return estadisticas.getPorcentajeVictorias(); }
+	public int getRachaMaxima()           { return estadisticas.getRachaMaxima(); }
 
 	public String getTipoMasJugado() {
-		// TODO - implement EstadisticasController.getTipoMasJugado
-		throw new UnsupportedOperationException();
+		TipoApuesta t = estadisticas.getTipoMasJugado();
+		return t == null ? "-" : t.toString();
 	}
-
 }
