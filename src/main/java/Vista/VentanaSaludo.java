@@ -1,6 +1,7 @@
 package Vista;
 import Controlador.SessionController;
 import Controlador.RuletaController;
+import Controlador.EstadisticasController;
 import javax.swing.*;
 
 
@@ -12,10 +13,12 @@ public class VentanaSaludo {
     private final JButton btnRegistrar = new JButton("Regisrarse");
     private final SessionController session;
     private final RuletaController ruletaControlador;
+    private final EstadisticasController estadisticasController;
 
-    public VentanaSaludo(SessionController session, RuletaController ruletaControlador) {
+    public VentanaSaludo(SessionController session, RuletaController ruletaControlador, EstadisticasController estadisticasController) {
         this.session = session;
         this.ruletaControlador = ruletaControlador;
+        this.estadisticasController = estadisticasController;
         frame.setLayout(null);
         lbEleccion.setBounds(30, 30, 400, 25);
         btnRegistrar.setBounds(30, 120, 100, 30);
@@ -37,13 +40,13 @@ public class VentanaSaludo {
 
     private void IrLogin() {
         this.frame.dispose();
-        VentanaLogin login = new VentanaLogin(session,ruletaControlador);
+        VentanaLogin login = new VentanaLogin(session,ruletaControlador, estadisticasController);
         login.mostrarVentana();
     }
 
     private void IrRegistro() {
         this.frame.dispose();
-        VentanaRegistro registro = new VentanaRegistro(session, ruletaControlador);
+        VentanaRegistro registro = new VentanaRegistro(session, ruletaControlador, estadisticasController);
         registro.mostrarVentana();
     }
 }

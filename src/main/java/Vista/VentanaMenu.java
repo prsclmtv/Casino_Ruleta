@@ -3,6 +3,7 @@ package Vista;
 import javax.swing.*;
 import Controlador.SessionController;
 import Controlador.RuletaController;
+import Controlador.EstadisticasController;
 
 public class VentanaMenu {
     private final JFrame frame = new JFrame("Menú - Casino Black Cat");
@@ -19,13 +20,23 @@ public class VentanaMenu {
     private final RuletaController ruletaController;
     private final JLabel lblSaldo = new JLabel();
 
-    public VentanaMenu(SessionController session, RuletaController ruletaController) {
+    private final JButton btnEstadisticas = new JButton("Estadísticas");
+    private final EstadisticasController estadisticasController;
+
+    public VentanaMenu(SessionController session, RuletaController ruletaController, EstadisticasController estadisticasController) {
         this.ruletaController = ruletaController;
+        this.estadisticasController = new EstadisticasController(session);
         frame.setLayout(null);
         btnInicio.setBounds(30, 30, 120, 35);
         btnJugar.setBounds(30, 75, 120, 35);
         btnHistorial.setBounds(30, 120, 120, 35);
-        btnSalir.setBounds(30, 165, 120, 35);
+        btnEstadisticas.setBounds(30, 165, 120, 35);
+        btnSalir.setBounds(30, 210, 120, 35);
+
+        frame.setLayout(null);
+        btnInicio.setBounds(30, 30, 120, 35);
+        btnJugar.setBounds(30, 75, 120, 35);
+        btnHistorial.setBounds(30, 120, 120, 35);
         lblAdmin.setBounds(30, 270, 120, 25);
         lblTitulo.setBounds(180, 25, 380, 30);
         lblSaldo.setBounds(180, 270, 200, 25);
@@ -54,14 +65,17 @@ public class VentanaMenu {
         frame.addWindowFocusListener(new java.awt.event.WindowAdapter() {
             @Override public void windowGainedFocus(java.awt.event.WindowEvent e) { actualizarSaldo(); }
         });
+        frame.add(btnEstadisticas);
 
+        btnEstadisticas.addActionListener(e ->
+                new VentanaEstadisticas(estadisticasController).mostrarVentana());
         btnJugar.addActionListener(e -> new VentanaRuleta(ruletaController).mostrarVentana());
         btnHistorial.addActionListener(e ->
                 JOptionPane.showMessageDialog(frame, ruletaController.getEstadisticas(), "Historial", JOptionPane.INFORMATION_MESSAGE));
         btnSalir.addActionListener(e -> {
             session.cerrarSesion();
             frame.dispose();
-            new VentanaLogin(session,ruletaController).mostrarVentana();
+            new VentanaLogin(session,ruletaController, estadisticasController).mostrarVentana();
         });
     }
 
