@@ -1,7 +1,8 @@
 package Modelo;
 
-
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 public class Estadisticas {
 
@@ -71,27 +72,29 @@ public class Estadisticas {
 		this.tipoMasJugado = tipoMasJugado;
 	}
 
-	public void getAttribute() {
-		// TODO - implement Estadisticas.getAttribute
-		throw new UnsupportedOperationException();
-	}
-
-	/**
-	 * 
-	 * @param attribute
-	 */
-	public void setAttribute(int attribute) {
-		// TODO - implement Estadisticas.setAttribute
-		throw new UnsupportedOperationException();
-	}
-
-	/**
-	 * 
-	 * @param historial
-	 */
 	public void calcular(List<Resultado> historial) {
-		// TODO - implement Estadisticas.calcular
-		throw new UnsupportedOperationException();
+		totalJugadas = historial.size();
+		victorias = 0;
+		rachaMaxima = 0;
+		int racha = 0;
+		Map<TipoApuesta, Integer> conteo = new EnumMap<>(TipoApuesta.class);
+
+		for (Resultado r : historial) {
+			conteo.merge(r.getTipo(), 1, Integer::sum);
+			if (r.isAcierto()) {
+				victorias++;
+				racha++;
+				rachaMaxima = Math.max(rachaMaxima, racha);
+			} else {
+				racha = 0;
+			}
+		}
+
+		porcentajeVictorias = totalJugadas == 0 ? 0 : (int) (victorias * 100.0 / totalJugadas);
+		tipoMasJugado = conteo.entrySet().stream()
+				.max(Map.Entry.comparingByValue())
+				.map(Map.Entry::getKey)
+				.orElse(null);
 	}
 
 }
