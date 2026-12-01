@@ -21,11 +21,10 @@ public class VentanaMenu {
     private final JLabel lblSaldo = new JLabel();
 
     private final JButton btnEstadisticas = new JButton("Estadísticas");
-    private final EstadisticasController estadisticasController;
 
     public VentanaMenu(SessionController session, RuletaController ruletaController, EstadisticasController estadisticasController) {
         this.ruletaController = ruletaController;
-        this.estadisticasController = new EstadisticasController(session);
+        EstadisticasController estadisticasController1 = new EstadisticasController(session);
         frame.setLayout(null);
         btnInicio.setBounds(30, 30, 120, 35);
         btnJugar.setBounds(30, 75, 120, 35);
