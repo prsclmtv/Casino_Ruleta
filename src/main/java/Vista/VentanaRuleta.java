@@ -3,7 +3,6 @@ package Vista;
 import javax.swing.*;
 
 import Controlador.RuletaController;
-import Modelo.TipoApuesta;
 
 public class VentanaRuleta {
 

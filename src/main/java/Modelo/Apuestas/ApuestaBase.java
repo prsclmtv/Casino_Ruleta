@@ -1,4 +1,4 @@
-package Modelo;
+package Modelo.Apuestas;
 
 public abstract class ApuestaBase {
     private final int monto;
