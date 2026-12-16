@@ -1,19 +1,25 @@
 package Controlador;
 
 import Modelo.*;
+import Modelo.Apuestas.ApuestaBase;
 
 public class RuletaController {
+    private final Ruleta ruleta;
     private final SessionController session;
-    private final ResultadoController resultados = new ResultadoController();
+    private final ResultadoController resultados;
 
-    public RuletaController(SessionController session) { this.session = session; }
+    public RuletaController(Ruleta ruleta, SessionController session) {
+        this.ruleta = ruleta;
+        this.session = session;
+        resultados = new ResultadoController(ruleta);
+    }
 
     public int getSaldo() { return session.getRuleta().getSaldo(); }
 
-    public String apostar(TipoApuesta tipo, int monto) {
-        Resultado r = session.getRuleta().apostar(tipo, monto);
+    public String apostar(ApuestaBase tipo) {
+        Resultado r = session.getRuleta().jugar(tipo);
         session.getUsuarioActual().agregarResultado(r);
-        return resultados.formatear(r);
+        return resultados.formatear(r, ruleta);
     }
 
 

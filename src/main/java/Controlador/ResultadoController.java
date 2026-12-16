@@ -1,13 +1,20 @@
 package Controlador;
 import Modelo.Resultado;
+import Modelo.Ruleta;
+
 import java.util.List;
 
 public class ResultadoController {
+    private final Ruleta ruleta;
 
-    public String formatear(Resultado r) {
-        return "Número " + r.getNumero() + " (" + r.getColor() + ") | Apuesta=" + r.getTipo()
+    public ResultadoController(Ruleta ruleta) {
+        this.ruleta = ruleta;
+    }
+
+    public String formatear(Resultado r, Ruleta ruleta) {
+        return "Número " + r.getNumero() + " (" + r.getColor() + ") | Apuesta=" + r.getEtiqueta()
                 + " | Monto=$" + r.getMonto() + " | " + (r.isAcierto() ? "GANASTE" : "PERDISTE")
-                + " | Saldo=" + r.getSaldoFinal();
+                + " | Saldo=" + ruleta.getSaldo();
     }
 
     public String estadisticas(List<Resultado> historial) {
