@@ -1,5 +1,7 @@
 package Modelo;
 
+import Modelo.Apuestas.ApuestaBase;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -15,27 +17,15 @@ public class Ruleta {
 
     public int getSaldo() { return saldo; }
 
-    public Resultado apostar(TipoApuesta tipo, int monto) {
-        if (monto <= 0) throw new IllegalArgumentException("El monto debe ser mayor a 0");
-        if (monto > saldo) throw new IllegalArgumentException("Saldo insuficiente para esa apuesta.");
-
+    public Resultado jugar(ApuestaBase apuesta) {
         int numero = rng.nextInt(37);
-        boolean acierto = evaluarResultado(numero, tipo);
-        saldo += acierto ? monto : -monto;
+        String color = colorDe(numero);
+        boolean gano = apuesta.acierta(numero, color); //aca depende dle metodo de cada apuesta, aplica polimorfismo
 
-        Resultado r = new Resultado(numero, colorDe(numero), tipo, monto, acierto, saldo);
+        Resultado r = new Resultado(numero, color, apuesta.getEtiqueta(), apuesta.getMonto(), gano);
         historial.add(r);
         return r;
-    }
 
-    public boolean evaluarResultado(int numero, TipoApuesta tipo) {
-        if (numero == 0) return false;
-        return switch (tipo) {
-            case ROJO -> esRojo(numero);
-            case NEGRO -> !esRojo(numero);
-            case PAR -> numero % 2 == 0;
-            case IMPAR -> numero % 2 != 0;
-        };
     }
 
     private boolean esRojo(int n) {
@@ -44,7 +34,8 @@ public class Ruleta {
     }
 
     private String colorDe(int n) {
-        return n == 0 ? "Verde" : (esRojo(n) ? "Rojo" : "Negro");
+        if (n == 0) return "VERDE";
+        return esRojo(n) ? "ROJO" : "NEGRO";
     }
 
     public List<Resultado> getResultado() { return new ArrayList<>(historial); }
