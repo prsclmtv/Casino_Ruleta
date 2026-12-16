@@ -3,10 +3,12 @@ package Vista;
 import Controlador.SessionController;
 import Controlador.RuletaController;
 import Controlador.EstadisticasController;
+import Modelo.Estadisticas;
 
 import javax.swing.*;
 
 public class VentanaRegistro {
+    private final Estadisticas estadisticas;
     private final SessionController session;
     private final RuletaController ruletaControlador;
     private final EstadisticasController estadisticasController;
@@ -20,7 +22,8 @@ public class VentanaRegistro {
     private final JButton btnIngresar = new JButton("Ingresar");
     private final JButton btnRegresar = new JButton("Regresar");
 
-    public VentanaRegistro(SessionController SessionController, RuletaController ruletaControlador, EstadisticasController estadisticasController) {
+    public VentanaRegistro(Estadisticas estadisticas, SessionController SessionController, RuletaController ruletaControlador, EstadisticasController estadisticasController) {
+        this.estadisticas = estadisticas;
         this.session = SessionController;
         this.ruletaControlador = ruletaControlador;
         this.estadisticasController = estadisticasController;
@@ -58,13 +61,13 @@ public class VentanaRegistro {
 
     private void IrSaludo() {
         this.frame.dispose();
-        VentanaSaludo saludo = new VentanaSaludo(session, ruletaControlador, estadisticasController);
+        VentanaSaludo saludo = new VentanaSaludo(session, ruletaControlador, estadisticasController, estadisticas);
         saludo.mostrarVentana();
     }
 
     private void IrLogin() {
         this.frame.dispose();
-        VentanaLogin login = new VentanaLogin(session, ruletaControlador, estadisticasController);
+        VentanaLogin login = new VentanaLogin(session, ruletaControlador, estadisticasController, estadisticas);
         login.mostrarVentana();
     }
 

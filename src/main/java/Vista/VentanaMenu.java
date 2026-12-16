@@ -4,8 +4,11 @@ import javax.swing.*;
 import Controlador.SessionController;
 import Controlador.RuletaController;
 import Controlador.EstadisticasController;
+import Modelo.Estadisticas;
 
 public class VentanaMenu {
+
+    private final Estadisticas estadisticas;
     private final JFrame frame = new JFrame("Menú - Casino Black Cat");
 
     private final JButton btnInicio = new JButton("Inicio");
@@ -16,14 +19,15 @@ public class VentanaMenu {
 
     private final JLabel lblTitulo = new JLabel("RULETA — Casino Black Cat");
     private final JTextArea texto = new JTextArea();
-
+    JComboBox<String> comboTipoApuesta;
     private final RuletaController ruletaController;
     private final JLabel lblSaldo = new JLabel();
 
     private final JButton btnEstadisticas = new JButton("Estadísticas");
 
-    public VentanaMenu(SessionController session, RuletaController ruletaController, EstadisticasController estadisticasController) {
+    public VentanaMenu(SessionController session, RuletaController ruletaController, EstadisticasController estadisticasController, Estadisticas estadisticas) {
         this.ruletaController = ruletaController;
+        this.estadisticas = estadisticas;
         EstadisticasController estadisticasController1 = new EstadisticasController(session);
         frame.setLayout(null);
         btnInicio.setBounds(30, 30, 120, 35);
@@ -67,14 +71,14 @@ public class VentanaMenu {
         frame.add(btnEstadisticas);
 
         btnEstadisticas.addActionListener(e ->
-                new VentanaEstadisticas(estadisticasController).mostrarVentana());
-        btnJugar.addActionListener(e -> new VentanaRuleta(ruletaController).mostrarVentana());
+                new VentanaEstadisticas(estadisticasController, estadisticas).mostrarVentana());
+        btnJugar.addActionListener(e -> new VentanaRuleta(ruletaController,comboTipoApuesta ).mostrarVentana());
         btnHistorial.addActionListener(e ->
                 JOptionPane.showMessageDialog(frame, ruletaController.getEstadisticas(), "Historial", JOptionPane.INFORMATION_MESSAGE));
         btnSalir.addActionListener(e -> {
             session.cerrarSesion();
             frame.dispose();
-            new VentanaLogin(session,ruletaController, estadisticasController).mostrarVentana();
+            new VentanaLogin(session,ruletaController, estadisticasController, estadisticas).mostrarVentana();
         });
     }
 

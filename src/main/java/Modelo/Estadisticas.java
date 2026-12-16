@@ -26,6 +26,8 @@ public class Estadisticas {
 	}
 	public String getTipoMasJugado() {return this.tipoMasJugado;}
 
+	public Estadisticas() {}
+
 
 	public void calcular(List<Resultado> historial) {
 		totalJugadas = historial.size();

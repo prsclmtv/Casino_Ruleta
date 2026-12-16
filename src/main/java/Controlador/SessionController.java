@@ -24,7 +24,7 @@ public class SessionController {
         if (existeUsuario(username))
             throw new IllegalArgumentException("El usuario ya existe");
         usuarios.add(new Usuario(username, clave, nombre));
-        ruletas.put(username.toLowerCase(), new Ruleta(1000));
+        ruletas.put(username.toLowerCase(), new Ruleta());
     }
 
     public boolean iniciarSesion(String username, String clave) {

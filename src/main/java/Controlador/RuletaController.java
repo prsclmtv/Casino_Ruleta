@@ -9,15 +9,16 @@ import java.util.Map;
 import java.util.Set;
 
 public class RuletaController {
+
     private final Ruleta ruleta;
     private final SessionController session;
     private final ResultadoController resultados;
     private final Map<String, Function<Integer, ApuestaBase>> catalogo = new LinkedHashMap<>();
 
-    public RuletaController(Ruleta ruleta, SessionController session) {
+    public RuletaController( Ruleta ruleta, SessionController session) {
         this.ruleta = ruleta;
         this.session = session;
-        resultados = new ResultadoController(ruleta);
+        resultados = new ResultadoController(ruleta, session.getUsuarioActual());
 
         catalogo.put("Rojo", ApuestaRojo::new);
         catalogo.put("Negro", ApuestaNegro::new);
@@ -29,17 +30,30 @@ public class RuletaController {
         return catalogo.keySet();
     }
 
-    public int getSaldo() { return session.getRuleta().getSaldo(); }
+    public int getSaldo() { return session.getUsuarioActual().getSaldo(); }
 
     public Resultado apostar(String opcion, int monto) {
+        Usuario usuario = session.getUsuarioActual();
+
         Function<Integer, ApuestaBase> fabrica = catalogo.get(opcion);
         if (fabrica == null) {
             throw new IllegalArgumentException("Tipo de apuesta no válido");
         }
+        if (monto <= 0) {
+            throw new IllegalArgumentException("Monto inválido");
+        }
+        if (monto > usuario.getSaldo()) {
+            throw new IllegalArgumentException("Saldo insuficiente");
+        }
 
-        ApuestaBase apuesta = fabrica.apply(monto);
-        Resultado resultado = ruleta.jugar(apuesta);
-        session.getUsuarioActual().agregarResultado(resultado);
+        Resultado resultado = ruleta.jugar(fabrica.apply(monto));
+
+        if (resultado.isAcierto()) {
+            usuario.depositar(monto);
+        } else {
+            usuario.retirar(monto);
+        }
+        usuario.agregarResultado(resultado);
         return resultado;
     }
 

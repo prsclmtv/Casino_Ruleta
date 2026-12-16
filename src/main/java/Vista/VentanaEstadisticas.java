@@ -23,7 +23,7 @@ public class VentanaEstadisticas {
 
 	private final JButton btnCerrar = new JButton("Cerrar");
 
-	public VentanaEstadisticas(EstadisticasController controlador, SessionController session, Estadisticas estadisticas) {
+	public VentanaEstadisticas(EstadisticasController controlador, Estadisticas estadisticas) {
 		this.controlador = controlador;
         this.estadisticas = estadisticas;
         frame.setLayout(null);

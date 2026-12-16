@@ -4,6 +4,7 @@ import javax.swing.*;
 import Controlador.SessionController;
 import Controlador.RuletaController;
 import Controlador.EstadisticasController;
+import Modelo.Estadisticas;
 
 public class VentanaLogin {
 
@@ -18,11 +19,13 @@ public class VentanaLogin {
     private final SessionController session;
     private final RuletaController controlador;
     private final EstadisticasController estadisticasController;
+    private final Estadisticas estadisticas;
 
-    public VentanaLogin(SessionController SessionController, RuletaController controlador, EstadisticasController estadisticasController) {
+    public VentanaLogin(SessionController SessionController, RuletaController controlador, EstadisticasController estadisticasController, Estadisticas estadisticas) {
         this.session = SessionController;
         this.controlador = controlador;
         this.estadisticasController = estadisticasController;
+        this.estadisticas = estadisticas;
         frame.setLayout(null);
         lblUsuario.setBounds(30, 30, 80, 25);
         txtUsuario.setBounds(110, 30, 150, 25);
@@ -52,7 +55,7 @@ public class VentanaLogin {
 
     private void IrSaludo() {
         this.frame.dispose();
-        VentanaSaludo saludo = new VentanaSaludo(session, controlador, estadisticasController);
+        VentanaSaludo saludo = new VentanaSaludo(session, controlador, estadisticasController, estadisticas);
         saludo.mostrarVentana();
     }
 
@@ -65,7 +68,7 @@ public class VentanaLogin {
             return;
         }
         frame.dispose();
-        new VentanaMenu(session,controlador,estadisticasController).mostrarVentana();
+        new VentanaMenu(session,controlador,estadisticasController, estadisticas).mostrarVentana();
     }
 
 }

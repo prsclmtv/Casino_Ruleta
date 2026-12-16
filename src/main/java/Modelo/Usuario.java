@@ -22,9 +22,7 @@ public class Usuario {
     }
 
     public Usuario(String username, String password, String nombre) {
-        this.username = username;
-        this.password = password;
-        this.nombre = nombre;
+        this(username, password, nombre, SALDO_INICIAL);
     }
 
     public Usuario(String username, String password, String nombre, int saldo) {
@@ -36,7 +34,15 @@ public class Usuario {
 
     public int getSaldo() { return saldo; }
 
-    private void passwi() {
+    public void depositar(int monto) {
+        if (monto <= 0) throw new IllegalArgumentException("Monto inválido");
+        saldo += monto;
+    }
+
+    public void retirar(int monto) {
+        if (monto <= 0) throw new IllegalArgumentException("Monto inválido");
+        if (monto > saldo) throw new IllegalArgumentException("Saldo insuficiente");
+        saldo -= monto;
     }
 
     public boolean validarCredenciales(String u, String p) {

@@ -7,7 +7,6 @@ import Modelo.Resultado;
 import Modelo.Ruleta;
 
 public class VentanaRuleta {
-    private final RuletaController ruletaController;
 
     private final JFrame frame = new JFrame("Ruleta - Casino");
 
@@ -26,8 +25,7 @@ public class VentanaRuleta {
     private final JLabel lblResultado = new JLabel("");
     private final JSeparator separador = new JSeparator();
 
-    public VentanaRuleta(RuletaController controlador, Ruleta ruleta, RuletaController ruletaControler, JComboBox<String> comboTipoApuesta) {
-        this.ruletaController = ruletaControler;
+    public VentanaRuleta(RuletaController controlador, JComboBox<String> comboTipoApuesta) {
         this.comboTipoApuesta = comboTipoApuesta;
         comboTipoApuesta = new JComboBox<>(controlador.getOpciones().toArray(new String[0]));
         frame.setLayout(null);
