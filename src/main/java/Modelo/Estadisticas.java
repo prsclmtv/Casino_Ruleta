@@ -24,6 +24,7 @@ public class Estadisticas {
 	public int getRachaMaxima() {
 		return this.rachaMaxima;
 	}
+	public String getTipoMasJugado() {return this.tipoMasJugado;}
 
 
 	public void calcular(List<Resultado> historial) {

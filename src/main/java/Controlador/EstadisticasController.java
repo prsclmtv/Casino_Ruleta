@@ -19,8 +19,7 @@ public class EstadisticasController {
 	public double getPorcentajeVictorias(){ return estadisticas.getPorcentajeVictorias(); }
 	public int getRachaMaxima()           { return estadisticas.getRachaMaxima(); }
 
-	public String getTipoMasJugado() {
-		TipoApuesta t = estadisticas.getTipoMasJugado();
-		return t == null ? "-" : t.toString();
+	public String getTipoMasJugado(Estadisticas estadisticas) {
+		return estadisticas.getTipoMasJugado();
 	}
 }
