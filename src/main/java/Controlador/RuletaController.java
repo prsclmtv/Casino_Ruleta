@@ -31,12 +31,17 @@ public class RuletaController {
 
     public int getSaldo() { return session.getRuleta().getSaldo(); }
 
-    public String apostar(ApuestaBase tipo) {
-        Resultado r = session.getRuleta().jugar(tipo);
-        session.getUsuarioActual().agregarResultado(r);
-        return resultados.formatear(r, ruleta);
-    }
+    public Resultado apostar(String opcion, int monto) {
+        Function<Integer, ApuestaBase> fabrica = catalogo.get(opcion);
+        if (fabrica == null) {
+            throw new IllegalArgumentException("Tipo de apuesta no válido");
+        }
 
+        ApuestaBase apuesta = fabrica.apply(monto);
+        Resultado resultado = ruleta.jugar(apuesta);
+        session.getUsuarioActual().agregarResultado(resultado);
+        return resultado;
+    }
 
     public String getEstadisticas() {
         return resultados.estadisticas(session.getUsuarioActual().getHistorial());

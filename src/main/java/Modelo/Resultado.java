@@ -19,5 +19,11 @@ public class Resultado {
     public String getEtiqueta() { return etiqueta; }
     public int getMonto() { return monto; }
     public boolean isAcierto() { return acierto; }
+
+    @Override
+    public String toString() {
+        return "Salió " + numero + " (" + color + "). Apostaste " + monto + " a " + etiqueta
+                + ": " + (acierto ? "¡Ganaste!" : "Perdiste.");
+    }
 }
 

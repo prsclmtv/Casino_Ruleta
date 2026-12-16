@@ -3,9 +3,11 @@ package Vista;
 import javax.swing.*;
 
 import Controlador.RuletaController;
+import Modelo.Resultado;
+import Modelo.Ruleta;
 
 public class VentanaRuleta {
-
+    private final RuletaController ruletaController;
 
     private final JFrame frame = new JFrame("Ruleta - Casino");
 
@@ -24,7 +26,8 @@ public class VentanaRuleta {
     private final JLabel lblResultado = new JLabel("");
     private final JSeparator separador = new JSeparator();
 
-    public VentanaRuleta(RuletaController controlador, JComboBox<String> comboTipoApuesta) {
+    public VentanaRuleta(RuletaController controlador, Ruleta ruleta, RuletaController ruletaControler, JComboBox<String> comboTipoApuesta) {
+        this.ruletaController = ruletaControler;
         this.comboTipoApuesta = comboTipoApuesta;
         comboTipoApuesta = new JComboBox<>(controlador.getOpciones().toArray(new String[0]));
         frame.setLayout(null);
@@ -61,20 +64,21 @@ public class VentanaRuleta {
         frame.add(lblResultado);
         frame.add(separador);
 
+        JComboBox<String> finalComboTipoApuesta = comboTipoApuesta;
+
         btnGirar.addActionListener(e -> {
-            TipoApuesta tipo = (TipoApuesta) comboTipoApuesta.getSelectedItem();
+            String opcion = (String) finalComboTipoApuesta.getSelectedItem();
             int monto = (int) spinnerMonto.getValue();
             try {
-                lblResultado.setText(controlador.apostar(tipo, monto));
+                Resultado r = controlador.apostar(opcion, monto);
+                lblResultado.setText(r.toString());
                 txtSaldo.setText("Saldo: " + controlador.getSaldo());
             } catch (IllegalArgumentException ex) {
                 lblResultado.setText(ex.getMessage());
             }
         });
 
-        comboTipoApuesta.addActionListener(e -> {
-            boolean esColor = comboTipoApuesta.getSelectedItem().equals("Color");
-        });
+
 
         txtSaldo.setText("Saldo: " + controlador.getSaldo());
     }
@@ -84,5 +88,9 @@ public class VentanaRuleta {
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setVisible(true);
+    }
+
+    public JComboBox<String> getComboTipoApuesta() {
+        return comboTipoApuesta;
     }
 }
