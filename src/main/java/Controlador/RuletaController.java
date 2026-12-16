@@ -1,17 +1,32 @@
 package Controlador;
 
 import Modelo.*;
-import Modelo.Apuestas.ApuestaBase;
+import Modelo.Apuestas.*;
+
+import java.util.function.Function;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
 public class RuletaController {
     private final Ruleta ruleta;
     private final SessionController session;
     private final ResultadoController resultados;
+    private final Map<String, Function<Integer, ApuestaBase>> catalogo = new LinkedHashMap<>();
 
     public RuletaController(Ruleta ruleta, SessionController session) {
         this.ruleta = ruleta;
         this.session = session;
         resultados = new ResultadoController(ruleta);
+
+        catalogo.put("Rojo", ApuestaRojo::new);
+        catalogo.put("Negro", ApuestaNegro::new);
+        catalogo.put("Par", ApuestaPar::new);
+        catalogo.put("Impar", ApuestaImpar::new);
+    }
+
+    public Set<String> getOpciones() {
+        return catalogo.keySet();
     }
 
     public int getSaldo() { return session.getRuleta().getSaldo(); }

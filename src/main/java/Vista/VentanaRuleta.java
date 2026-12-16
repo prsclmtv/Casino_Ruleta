@@ -14,7 +14,7 @@ public class VentanaRuleta {
     private final JLabel lblParidad = new JLabel("Seleccione paridad:");
     private final JLabel lblMonto = new JLabel("Monto:");
 
-    private final JComboBox<TipoApuesta> comboTipoApuesta = new JComboBox<>(TipoApuesta.values());
+    private final JComboBox<String> comboTipoApuesta;
 
     private final JSpinner spinnerMonto = new JSpinner(new SpinnerNumberModel(100, 1, 10000, 10));
     private final JButton btnGirar = new JButton("Girar");
@@ -24,7 +24,9 @@ public class VentanaRuleta {
     private final JLabel lblResultado = new JLabel("");
     private final JSeparator separador = new JSeparator();
 
-    public VentanaRuleta(RuletaController controlador) {
+    public VentanaRuleta(RuletaController controlador, JComboBox<String> comboTipoApuesta) {
+        this.comboTipoApuesta = comboTipoApuesta;
+        comboTipoApuesta = new JComboBox<>(controlador.getOpciones().toArray(new String[0]));
         frame.setLayout(null);
 
         lblTipoApuesta.setBounds(30, 20, 140, 25);
