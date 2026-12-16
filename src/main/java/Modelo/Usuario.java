@@ -52,7 +52,7 @@ public class Usuario {
         return nombre;
     }
     public String getUsuario() { return username;}
-
+//sj
 
 }
 
