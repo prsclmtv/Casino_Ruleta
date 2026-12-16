@@ -11,11 +11,10 @@ public class Ruleta {
 
     private final Random rng = new Random();
     private final List<Resultado> historial = new ArrayList<>();
-    private int saldo;
 
-    public Ruleta(int saldoInicial) { this.saldo = saldoInicial; }
 
-    public int getSaldo() { return saldo; }
+    public Ruleta() { }
+
 
     public Resultado jugar(ApuestaBase apuesta) {
         int numero = rng.nextInt(37);
